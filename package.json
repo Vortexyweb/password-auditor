@@ -1,0 +1,21 @@
+{
+  "name": "password-auditor",
+  "version": "1.0.0",
+  "description": "CLI tool to check passwords against the HaveIBeenPwned API using k-anonymity",
+  "main": "index.js",
+  "bin": {
+    "password-auditor": "./index.js"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": ["security", "password", "breach", "haveibeenpwned", "k-anonymity"],
+  "author": "Nyox",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^11.1.0",
+    "axios": "^1.6.0",
+    "chalk": "^4.1.2",
+    "readline": "^1.3.0"
+  }
+}
