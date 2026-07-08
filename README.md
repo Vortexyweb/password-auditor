@@ -1,132 +1,127 @@
-# 🔐 Password Auditor
+# 🎯 Password Auditor | Auditor de Senhas
 
 [![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
 
-> 🔍 Check passwords against the HaveIBeenPwned API using k-anonymity model — your password never leaves your device!
+## 🚀 O que é o Password Auditor?
+Ferramenta de linha de comando que verifica se suas senhas foram expostas em violações de dados conhecidas, utilizando a API HaveIBeenPwned com o **modelo de k-anonimidade** — apenas um prefixo do hash da sua senha é enviado para a API, garantindo que a senha completa nunca saia do seu computador.
 
-## 📋 Description
+## ⚡ Funcionalidades Principais
+- **Modelo de K-Anonimidade** — Apenas 5 caracteres do hash SHA-1 são enviados à API
+- **Análise de Força da Senha** — Verificação local de força sem enviar dados
+- **Processamento em Lote** — Verifique múltiplas senhas a partir de um arquivo
+- **Modo Interativo** — Verifique senhas uma a uma em tempo real
+- **Interface Bonita no Terminal** — Saída colorida com indicadores visuais
+- **Controle de Taxa** — Tratamento integrado de limites de taxa da API
+- **Privacidade em Primeiro Lugar** — Suas senhas nunca são transmitidas
 
-Password Auditor is a command-line tool that checks if your passwords have been exposed in known data breaches. It uses the HaveIBeenPwned API with the **k-anonymity model**, meaning only a hash prefix of your password is sent to the API — the full password never leaves your machine.
+## 🛠️ Tecnologias Utilizadas
+- **Node.js** — Ambiente de execução
+- **Commander.js** — Framework de CLI
+- **Axios** — Cliente HTTP
+- **Chalk** — Estilização do terminal
+- **API HaveIBeenPwned** — Banco de dados de violações
 
-## ✨ Features
+## 📦 Como Usar
 
-- 🔒 **K-Anonymity Model** — Only 5 characters of the SHA-1 hash are sent to the API
-- 📊 **Password Strength Analysis** — Local strength checking without sending data
-- 📁 **Batch Processing** — Check multiple passwords from a file
-- 🖥️ **Interactive Mode** — Check passwords one-by-one in real-time
-- 🎨 **Beautiful Terminal UI** — Color-coded output with visual indicators
-- ⚡ **Rate Limiting** — Built-in API rate limit handling
-- 🛡️ **Privacy First** — Your passwords are never transmitted
-
-## 🛠️ Technologies
-
-- **Node.js** — Runtime environment
-- **Commander.js** — CLI framework
-- **Axios** — HTTP client
-- **Chalk** — Terminal styling
-- **HaveIBeenPwned API** — Breach database
-
-## 📦 Installation
+### Verificar uma Única Senha
 
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/password-auditor.git
+# Verificação básica
+node index.js check "minhasenha123"
 
-# Navigate to directory
-cd password-auditor
-
-# Install dependencies
-npm install
-
-# Make executable (optional)
-chmod +x index.js
+# Com análise detalhada de força
+node index.js check "minhasenha123" --verbose
 ```
 
-## 🚀 Usage
-
-### Check a Single Password
+### Verificar Senhas de um Arquivo
 
 ```bash
-# Basic check
-node index.js check "mypassword123"
+# Crie um arquivo com senhas (uma por linha)
+echo -e "senha123\n123456\nqwerty" > senhas.txt
 
-# With detailed strength analysis
-node index.js check "mypassword123" --verbose
+# Verifique todas as senhas
+node index.js file senhas.txt
+
+# Com saída detalhada
+node index.js file senhas.txt --verbose
 ```
 
-### Check Passwords from a File
+### Modo Interativo
 
 ```bash
-# Create a file with passwords (one per line)
-echo -e "password1\n123456\nqwerty" > passwords.txt
-
-# Check all passwords
-node index.js file passwords.txt
-
-# With verbose output
-node index.js file passwords.txt --verbose
-```
-
-### Interactive Mode
-
-```bash
-# Start interactive session
+# Inicie uma sessão interativa
 node index.js interactive
 
-# Type passwords to check, 'quit' to exit
+# Digite as senhas para verificar, 'quit' para sair
 ```
 
-### Example Output
+### Exemplo de Saída
 
 ```
 🔐 Password Auditor - HaveIBeenPwned Checker
 
 ─────────────────────────────────────────
-Password: ********
-Strength: Strong (5/6 checks passed)
+Senha: ********
+Força: Forte (5/6 verificações aprovadas)
 
-✓ Not found in any known data breaches
+✓ Não encontrada em nenhuma violação de dados conhecida
 
 ─────────────────────────────────────────
-Password: ******
-Strength: Weak (2/6 checks passed)
+Senha: ******
+Força: Fraca (2/6 verificações aprovadas)
 
-⚠️  BREACHED: Found in 12,345 data breaches!
-   This password is compromised and should NOT be used.
+⚠️  VIOLADA: Encontrada em 12.345 violações de dados!
+   Esta senha está comprometida e NÃO deve ser utilizada.
 ```
 
-## 📁 Project Structure
+## 🔧 Como Instalar e Rodar Localmente
+
+1. Clone o repositório:
+```bash
+git clone https://github.com/yourusername/password-auditor.git
+```
+
+2. Navegue até o diretório e instale as dependências:
+```bash
+cd password-auditor
+npm install
+```
+
+3. (Opcional) Torne executável:
+```bash
+chmod +x index.js
+```
+
+## 📁 Estrutura do Projeto
 
 ```
 password-auditor/
-├── index.js          # Main CLI application
-├── package.json      # Dependencies and scripts
-└── README.md         # This file
+├── index.js          # Aplicação principal do CLI
+├── package.json      # Dependências e scripts
+└── README.md         # Este arquivo
 ```
 
-## 🔐 How K-Anonymity Works
+## 🔐 Como Funciona a K-Anonimidade
 
-1. Your password is hashed with SHA-1
-2. Only the **first 5 characters** of the hash are sent to the API
-3. The API returns all hashes that start with those 5 characters
-4. Your client checks if the full hash appears in the results
-5. **Your complete password hash is never transmitted**
+1. Sua senha é hasheada com SHA-1
+2. Apenas os **primeiros 5 caracteres** do hash são enviados à API
+3. A API retorna todos os hashes que começam com esses 5 caracteres
+4. Seu cliente verifica se o hash completo aparece nos resultados
+5. **O hash completo da sua senha nunca é transmitido**
 
-## ⚠️ Security Notes
+## ⚠️ Notas de Segurança
 
-- This tool checks against **publicly known** breaches only
-- New breaches may not be immediately available
-- Always use unique, strong passwords for each service
-- Consider using a password manager
+- Esta ferramenta verifica apenas violações **publicamente conhecidas**
+- Novas violações podem não estar disponíveis imediatamente
+- Utilize sempre senhas únicas e fortes para cada serviço
+- Considere utilizar um gerenciador de senhas
 
-## 📄 License
+## 👤 Autor
 
-MIT License - see [LICENSE](LICENSE) for details.
+[Nyox](https://github.com/yourusername) — Desenvolvedor comprometido com segurança e boas práticas.
 
----
+## 📄 Licença
 
-<p align="center">
-  Made with ❤️ for security-conscious developers
-</p>
+Este projeto está licenciado sob a Licença MIT. Consulte o arquivo [LICENSE](LICENSE) para mais detalhes.
